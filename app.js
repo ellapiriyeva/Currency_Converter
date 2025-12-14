@@ -69,6 +69,13 @@ const convert = () => {
 };
 
 const getRates = async () => {
+  if (!navigator.onLine) {
+    isOnline = false;
+    offlineMessage.style.display = "block";
+    convert();
+    return;
+  }
+
   try {
     const currencies = ["USD","RUB","EUR","GBP"];
     const toParam = currencies.join(",");
